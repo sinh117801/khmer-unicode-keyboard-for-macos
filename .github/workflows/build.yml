@@ -7,12 +7,15 @@ concurrency:
 on:
   push:
     branches:
-      - main
+      - master
     tags:
       - v*.*.*
   pull_request:
     branches:
-      - main
+      - master
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -34,6 +37,6 @@ jobs:
       # if a release is being created, upload the package to the release
       - name: Upload releases
         if: startsWith(github.event.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           files: release/*
